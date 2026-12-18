@@ -31,9 +31,11 @@ defined in `pearlite-engine`. CLI is last.
 
 ## Hard invariants
 
-1. `#![forbid(unsafe_code)]` workspace-wide. No `unsafe` blocks anywhere.
+1. `#![forbid(unsafe_code)]` workspace-wide. No `unsafe` blocks anywhere,
+   including FFI (use `nix` or wrapper crates).
 2. **No async runtime.** Synchronous Rust throughout; `rayon::join` for
-   probe-phase parallelism.
+   probe-phase parallelism. Do not import `tokio`, `async-std`, `smol`, or
+   `futures::executor`.
 3. **No `unwrap()` / `expect()` / `panic!()` / `todo!()` / `unimplemented!()`**
    in production code paths. Tests may use `expect()` with descriptive messages.
 4. **No `println!` / `eprintln!` / `print!`.** All CLI output goes through
@@ -41,7 +43,7 @@ defined in `pearlite-engine`. CLI is last.
 5. **No shell.** Subprocess invocations always use `std::process::Command` with
    argv arrays. Never `sh -c`. Never string interpolation into a command.
 6. **No `std::collections::HashMap` in plan-bearing types.** Use `BTreeMap` /
-   `BTreeSet` for determinism.
+   `BTreeSet` for determinism. A Clippy lint enforces this in `pearlite-diff`.
 7. **`state.toml` is mutated only by `pearlite-engine`.** No other crate writes
    it. `apply()` is the only function that calls `StateStore::write_atomic`.
 8. **`state.toml` is the last file written on apply.** No resume mechanism — if
@@ -52,11 +54,37 @@ defined in `pearlite-engine`. CLI is last.
 10. **Every error has a runnable hint.** `error.hint` is a literal command,
     not prose. CI asserts coverage over every `error.code`.
 11. **All timestamps are ISO 8601 UTC.** No AM/PM. No locale-dependent output.
-12. **Every `.rs` file begins with the SPDX header.** A pre-commit hook enforces.
+12. **All units are metric (SI).** No imperial units anywhere in code or docs.
+13. **Every `.rs` file begins with the SPDX header.** A pre-commit hook enforces.
     ```
     // SPDX-License-Identifier: GPL-3.0-or-later
     // Copyright (C) 2026 Mohamed Hammad
     ```
+
+## Trait-first discipline
+
+For every adapter:
+
+1. Define the trait in `pearlite-engine::traits` first.
+2. Review the trait against the engine's consumption pattern. Lock it.
+3. Land two implementations: `LiveX` (production) and `MockX` (feature
+   `test-mocks`).
+4. Engine integration tests use the mock; adapter tests use both.
+
+Never add a trait method without an immediate consumer in the engine. The
+trait surface is small because adding to it is expensive.
+
+## CLI rules (CLI Standard)
+
+- Noun-verb subcommands: `pearlite gen list`, not `pearlite list-generations`.
+- Every command honors `--format <human|json|jsonl>`.
+- `AI_AGENT=1`, `AGENT=1`, `CI=true` force `json` + no-color + non-interactive.
+- `CLAUDECODE`, `CURSOR_AGENT`, `GEMINI_CLI` are informational; they appear in
+  `metadata.invoking_agent` but do not change behavior.
+- Every `error.code` has a `hint` registered in `pearlite-cli::hints`. CI
+  asserts coverage.
+- Exit codes: 0 success, 2 preflight, 3 plan, 4 recoverable apply, 5 incoherent
+  apply, 6 reconcile-required, 64 usage. POSIX 126/127/128+N reserved.
 
 ## The seven phases of apply (PRD §8.2)
 
@@ -143,7 +171,8 @@ exercises the read-side end-to-end (happy path + clobber refusal).
 - Run `cargo clippy --workspace --all-targets -- -D warnings` before claiming a
   change is done.
 - Run `just compliance` before opening a PR.
-- Add a test for every behavior change.
+- Add a test for every behavior change. If the change is a refactor, the
+  existing tests prove it.
 - Use trait-first discipline: define the trait in `pearlite-engine::traits`
   before writing the adapter; ship a `Live*` and a `Mock*` together.
 
@@ -153,10 +182,52 @@ exercises the read-side end-to-end (happy path + clobber refusal).
   harness (`tests/vm/`) or `MockProbe`.
 - Never modify `state.toml` from outside `pearlite-engine`. Even tests go
   through `StateStore`.
+- Never write to `/etc`, `/var/lib/pearlite`, `/nix`, or any other system path
+  from a test that isn't in the VM tier (T4).
 - Never call out to `paru`, `pacman`, `systemctl`, `snapper`, `nickel`, `nix`,
   or `home-manager` from anywhere except the corresponding adapter crate.
 - Never use `std::env::var` outside `pearlite-cli::agents`. The CLI is the one
   place that reads the environment.
+
+## When unsure
+
+- The PRD answers behavior questions. The Plan answers process questions. If
+  neither answers it, write an ADR proposal in `docs/adr/` and surface it to
+  the maintainer.
+- Default to refusing the change rather than guessing on architecture.
+
+## File layout (where things go)
+
+```
+.
+├── AGENTS.md                # This file — the only agent context file
+├── SKILL.md                 # Capability manifest
+├── CONTRIBUTING.md          # Process for human contributors
+├── CHANGELOG.md             # Keep-A-Changelog
+├── TODO.md                  # Live task tracker
+├── docs/
+│   ├── adr/                 # ADR-NNNN-title.md
+│   ├── book/                # mdBook architecture docs
+│   └── retrospectives/      # M0.md ... M6.md
+├── crates/                  # 13 workspace members
+├── fixtures/                # test inputs (pacman captures, sample configs)
+├── tests/vm/                # T4 integration scenarios
+├── packaging/               # AUR PKGBUILDs
+└── scripts/ci/              # check-spdx.sh, etc.
+```
+
+Do not create new top-level directories without an ADR.
+
+## Quick reference for common tasks
+
+| Task | Where |
+|---|---|
+| Add a new package category | `pearlite-schema::PackageSet` + `pearlite-pacman::Repo` enum + diff classification |
+| Add a new failure code | `pearlite-cli::errors` + register hint in `pearlite-cli::hints` + add to schema docs |
+| Add a new VM scenario | `tests/vm/<NN>-<name>.sh` + reference in Plan §8.5 |
+| Add an ADR | `docs/adr/NNNN-title.md` (Context / Decision / Consequences format) |
+| Bump MSRV | `rust-toolchain.toml` + workspace `Cargo.toml` `rust-version` + ADR |
+| Add a workspace dependency | `Cargo.toml` `[workspace.dependencies]` + per-crate `dep = { workspace = true }` |
 
 ## Capability tags
 
@@ -180,6 +251,28 @@ ferrite and cementite — matches the layered architecture). Sister projects:
 
 Do not propose names outside this convention.
 
+## Claude Code
+
+Only Claude Code acts on this section; other harnesses can skip it.
+
+### Skills to load before doing anything
+
+1. `spacecraft-steelbore-standard` — project-wide rules (palette, typography,
+   ISO 8601, GPL-3.0-or-later, naming).
+2. `microsoft-rust-guidelines` — before writing any `.rs` file.
+3. `spacecraft-cli-standard` — governs every CLI surface.
+4. `spacecraft-agentic-cli` — agent-facing UX (AGENTS.md authoring, MCP lazy
+   loading, threat model).
+5. `spacecraft-cli-preference` — preferred CLI tool substitutions (`eza` over
+   `ls`, `rg` over `grep`, `bat` over `cat`, `fd` over `find`, etc.).
+6. `spacecraft-cli-shell` — shell-syntax compliance (Nushell / Ion / POSIX /
+   Bash). Pearlite ships under `nu` and `bash`; avoid Bash-isms in `.sh` files.
+7. `spacecraft-missing-pkg` — when a tool is missing, prefer ephemeral
+   (`nix-shell`) over installs.
+
+When the user mentions "Pearlite" or any sister project, reload
+`spacecraft-steelbore-standard` if it is not already loaded.
+
 ---
 
-*Last updated: 2026-05-04.*
+*Last updated: 2026-12-18.*

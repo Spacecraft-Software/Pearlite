@@ -10,7 +10,7 @@
 //! invariant is hash-pinning: the caller hands us the script bytes
 //! plus the expected SHA-256, we verify, then exec.
 //!
-//! CLAUDE.md hard invariant 5: subprocess invocations use
+//! AGENTS.md hard invariant 5: subprocess invocations use
 //! [`std::process::Command`] with argv arrays — never `sh -c`. We
 //! exec `sh <path-to-installer.sh> -- <args>`, where the trailing
 //! `--` separates the shell's own flags from the installer's, and
@@ -221,7 +221,7 @@ fn hex_nibble(n: u8) -> char {
     clippy::expect_used,
     clippy::unwrap_used,
     clippy::panic,
-    reason = "tests may use expect()/unwrap()/panic!() per Plan §4.2 + CLAUDE.md"
+    reason = "tests may use expect()/unwrap()/panic!() per Plan §4.2 + AGENTS.md"
 )]
 mod tests {
     use super::*;

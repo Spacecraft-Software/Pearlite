@@ -80,7 +80,7 @@ pub enum ApplyError {
 ///
 /// Rollback is the user-driven counterpart to apply: the operator
 /// invokes it explicitly after a Class 3/4 failure (PRD §8.5,
-/// CLAUDE.md hard invariant 9). Each variant identifies whether the
+/// AGENTS.md hard invariant 9). Each variant identifies whether the
 /// failure was on the bookkeeping side (state read, plan lookup) or
 /// the system side (snapper revert).
 #[derive(Debug, Error)]

@@ -185,7 +185,7 @@ fn hex_nibble(n: u8) -> char {
     clippy::expect_used,
     clippy::unwrap_used,
     clippy::panic,
-    reason = "tests may use expect()/unwrap()/panic!() per Plan §4.2 + CLAUDE.md"
+    reason = "tests may use expect()/unwrap()/panic!() per Plan §4.2 + AGENTS.md"
 )]
 mod tests {
     use super::*;

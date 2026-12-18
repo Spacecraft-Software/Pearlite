@@ -6,7 +6,7 @@
 //! Plan §6.10 / §7.4 — the apply-side interface for phase 7
 //! (PRD §8.2). The engine never spawns `home-manager` directly;
 //! every invocation goes through this crate's
-//! [`HomeManagerBackend`] trait. CLAUDE.md "no shell" applies:
+//! [`HomeManagerBackend`] trait. AGENTS.md "no shell" applies:
 //! [`LiveHmBackend`] uses [`std::process::Command`] with argv
 //! arrays to exec `runuser -u <user> -- home-manager switch ...`.
 //!

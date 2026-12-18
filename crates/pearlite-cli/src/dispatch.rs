@@ -1198,7 +1198,7 @@ fn default_host_file(config_dir: &std::path::Path, hostname: &str) -> PathBuf {
 
 /// `apply` requires a real `state.toml` — there is no fallback to an
 /// empty state because the post-apply phase-9 commit needs an existing
-/// file to extend (CLAUDE.md hard invariant 7: only `pearlite-engine`
+/// file to extend (AGENTS.md hard invariant 7: only `pearlite-engine`
 /// writes `state.toml`, and even it requires the file to pre-exist).
 fn read_state_strict(path: &std::path::Path) -> Result<State, ErrorPayload> {
     let store = StateStore::new(path.to_path_buf());
@@ -1329,7 +1329,7 @@ fn rollback_error_payload(err: &pearlite_engine::RollbackError, state_path: &Pat
 /// Map an [`ApplyError`](pearlite_engine::ApplyError) to a CLI
 /// [`ErrorPayload`].
 ///
-/// Per CLAUDE.md, "PRD §8.5 failure-class mapping is performed at the
+/// Per AGENTS.md, "PRD §8.5 failure-class mapping is performed at the
 /// CLI boundary using `Action::failure_coherence` on the action that
 /// triggered the error". We don't have the action here, but
 /// [`Engine::apply_plan`](pearlite_engine::Engine::apply_plan) wrote a
@@ -1518,7 +1518,7 @@ fn now_iso8601() -> String {
     clippy::expect_used,
     clippy::unwrap_used,
     clippy::panic,
-    reason = "tests may use expect()/unwrap()/panic!() per Plan §4.2 + CLAUDE.md"
+    reason = "tests may use expect()/unwrap()/panic!() per Plan §4.2 + AGENTS.md"
 )]
 mod tests {
     use super::*;

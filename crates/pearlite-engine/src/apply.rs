@@ -132,7 +132,7 @@ impl Engine {
     /// Wraps the apply in pre/post Snapper snapshots, dispatches every
     /// `Action` to the appropriate adapter in PRD §8.2 phase order,
     /// then commits a [`HistoryEntry`] to `state.toml` (phase 9 — the
-    /// last write per CLAUDE.md hard invariant 8). Halts on the first
+    /// last write per AGENTS.md hard invariant 8). Halts on the first
     /// error.
     ///
     /// All system-side wiring (adapters, snapper config name, state
@@ -564,7 +564,7 @@ fn short_id(plan_id: Uuid) -> String {
     clippy::expect_used,
     clippy::unwrap_used,
     clippy::panic,
-    reason = "tests may use expect()/unwrap()/panic!() per Plan §4.2 + CLAUDE.md"
+    reason = "tests may use expect()/unwrap()/panic!() per Plan §4.2 + AGENTS.md"
 )]
 mod tests {
     use super::*;
