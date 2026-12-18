@@ -49,7 +49,7 @@ pub enum ReconciliationAction {
 #[allow(
     clippy::expect_used,
     clippy::unwrap_used,
-    reason = "tests may use expect()/unwrap() per Plan §4.2 + CLAUDE.md"
+    reason = "tests may use expect()/unwrap() per Plan §4.2 + AGENTS.md"
 )]
 mod tests {
     use super::*;

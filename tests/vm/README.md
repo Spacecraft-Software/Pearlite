@@ -43,7 +43,7 @@ non-zero exit aborts the rest.
 
 ## Conventions
 
-- POSIX sh; no Bash-isms (CLAUDE.md mandate).
+- POSIX sh; no Bash-isms (AGENTS.md mandate).
 - Each script self-contains its sandbox under `$(mktemp -d)`.
 - Scripts that need the binary honour `$PEARLITE_BIN`; default is
   `cargo run --quiet -p pearlite-cli --`.
