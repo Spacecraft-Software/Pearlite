@@ -139,7 +139,7 @@ fn write_nix_conf_if_needed(path: &Path) -> Result<bool, BootstrapError> {
     clippy::expect_used,
     clippy::unwrap_used,
     clippy::panic,
-    reason = "tests may use expect()/unwrap()/panic!() per Plan §4.2 + CLAUDE.md"
+    reason = "tests may use expect()/unwrap()/panic!() per Plan §4.2 + AGENTS.md"
 )]
 mod tests {
     use super::*;

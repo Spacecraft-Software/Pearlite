@@ -48,7 +48,7 @@ pub trait Cargo: Send + Sync {
 
 /// Production [`Cargo`] backed by the `cargo` binary.
 ///
-/// Uses argv-array subprocess invocation per CLAUDE.md hard invariant
+/// Uses argv-array subprocess invocation per AGENTS.md hard invariant
 /// #5: never `sh -c`, never string interpolation into a shell string.
 #[derive(Clone, Debug)]
 pub struct LiveCargo {
@@ -132,7 +132,7 @@ impl Cargo for LiveCargo {
     clippy::expect_used,
     clippy::unwrap_used,
     clippy::panic,
-    reason = "tests may use expect()/unwrap()/panic!() per Plan §4.2 + CLAUDE.md"
+    reason = "tests may use expect()/unwrap()/panic!() per Plan §4.2 + AGENTS.md"
 )]
 mod tests {
     use super::*;

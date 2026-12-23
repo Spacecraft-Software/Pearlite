@@ -4,8 +4,8 @@ Thanks for considering a contribution. Pearlite is part of Project Steelbore;
 contributions follow the [Steelbore Standard v1.0](#) (engineering rules) and
 the [Steelbore Self-Documenting CLI Standard v1.0.0](#) (CLI surface).
 
-If you are an AI coding agent, read `AGENTS.md` and `CLAUDE.md` first — they
-encode the project-specific invariants you must respect.
+If you are an AI coding agent, read `AGENTS.md` first — it
+encodes the project-specific invariants you must respect.
 
 ## Development environment
 

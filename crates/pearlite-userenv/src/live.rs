@@ -28,7 +28,7 @@ pub struct UserEnvOutcome {
 ///
 /// One operation for now: `switch`. The probe path
 /// (`current_generation`) lands when phase-7 wiring needs it (M3 W2).
-/// We deliberately keep the surface tight per CLAUDE.md
+/// We deliberately keep the surface tight per AGENTS.md
 /// "Trait-first discipline" — adding a method has a cost; methods
 /// without an immediate consumer don't pay for themselves.
 pub trait HomeManagerBackend: Send + Sync {
@@ -54,7 +54,7 @@ pub trait HomeManagerBackend: Send + Sync {
 /// Production [`HomeManagerBackend`] backed by `runuser` + the
 /// `home-manager` binary.
 ///
-/// CLAUDE.md hard invariant 5: subprocess invocations use
+/// AGENTS.md hard invariant 5: subprocess invocations use
 /// [`std::process::Command`] with argv arrays — never `sh -c`.
 #[derive(Clone, Debug)]
 pub struct LiveHmBackend {
@@ -206,7 +206,7 @@ pub fn parse_generation_from_switch(stdout: &str) -> Option<u64> {
     clippy::expect_used,
     clippy::unwrap_used,
     clippy::panic,
-    reason = "tests may use expect()/unwrap()/panic!() per Plan §4.2 + CLAUDE.md"
+    reason = "tests may use expect()/unwrap()/panic!() per Plan §4.2 + AGENTS.md"
 )]
 mod tests {
     use super::*;

@@ -138,7 +138,7 @@
 ### Week 1 — Documentation and shell tooling
 - [ ] Man pages: `pearlite(1)`, `pearlite.toml(5)`, `pearlite-state.toml(5)`
 - [ ] Shell completions: bash, zsh, fish, nu via `clap-complete`
-- [ ] Finalize `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, `CONTRIBUTING.md`, `README.md`
+- [ ] Finalize `AGENTS.md`, `SKILL.md`, `CONTRIBUTING.md`, `README.md`
 - [ ] Generate per-crate rustdocs; mdBook for high-level architecture
 - [ ] Run `pearlite-audit` on full workspace; remediate findings
 

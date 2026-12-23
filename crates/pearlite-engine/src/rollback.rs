@@ -5,7 +5,7 @@
 //!
 //! [`Engine::rollback`] is the user-driven counterpart to
 //! [`Engine::apply_plan`](crate::Engine::apply_plan). PRD §8.5
-//! Class 4/5 failures and CLAUDE.md hard invariant 9 are explicit:
+//! Class 4/5 failures and AGENTS.md hard invariant 9 are explicit:
 //! Pearlite never rolls back automatically. The operator runs
 //! `pearlite rollback <plan-id>`, which lands here.
 //!
@@ -20,7 +20,7 @@
 //! restores the entire root subvolume — including `state.toml` — to its
 //! pre-apply contents. The next `pearlite plan` re-derives from the
 //! live system; no resume / replay machinery is involved
-//! (CLAUDE.md hard invariant 8).
+//! (AGENTS.md hard invariant 8).
 
 use crate::errors::RollbackError;
 use crate::plan::Engine;
@@ -88,7 +88,7 @@ impl Engine {
     clippy::expect_used,
     clippy::unwrap_used,
     clippy::panic,
-    reason = "tests may use expect()/unwrap()/panic!() per Plan §4.2 + CLAUDE.md"
+    reason = "tests may use expect()/unwrap()/panic!() per Plan §4.2 + AGENTS.md"
 )]
 mod tests {
     use super::*;

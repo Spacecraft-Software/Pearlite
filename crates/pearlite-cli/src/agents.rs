@@ -3,7 +3,7 @@
 
 //! Agent / interactivity detection.
 //!
-//! Per CLAUDE.md hard invariant: the CLI is the one place that reads
+//! Per AGENTS.md hard invariant: the CLI is the one place that reads
 //! the environment. Other crates ask `pearlite_cli::agents` rather than
 //! touching `std::env` directly.
 
@@ -27,7 +27,7 @@ pub fn is_non_interactive() -> bool {
 #[allow(
     clippy::expect_used,
     clippy::unwrap_used,
-    reason = "tests may use expect()/unwrap() per Plan §4.2 + CLAUDE.md"
+    reason = "tests may use expect()/unwrap() per Plan §4.2 + AGENTS.md"
 )]
 mod tests {
     use super::*;

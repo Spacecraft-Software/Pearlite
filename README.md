@@ -72,5 +72,5 @@ GPL-3.0-or-later. See `LICENSE`.
 
 ## Contributing
 
-See `CONTRIBUTING.md`. Agent contributors: read `AGENTS.md` and `CLAUDE.md`
-before opening a PR.
+See `CONTRIBUTING.md`. Agent contributors: read `AGENTS.md` before opening a
+PR.
